@@ -3,6 +3,7 @@ import styled from "styled-components"
 import basicProfilepic from "../../components/기본프로필.png"
 import { customFetch } from "../../api/customFetch"
 import { FaCamera, FaTrashAlt } from "react-icons/fa"
+import PositionEditor from "./PositionEditor"
 import { toast } from "react-toastify"
 
 const ProfileContainer = styled.div`
@@ -189,7 +190,9 @@ const Profile = ({ profileInfo = {}, isEditable = false, onClose }) => {
             <ProfileInfoContainer>
                 <div>
                     <b>{profileInfo?.generation ? `${profileInfo.generation}기 ` : ''}{profileInfo?.name || ''}</b>
-                    <p>{profileInfo?.position ? `분야: ${profileInfo.position}` : ''}</p>
+                    {isEditable
+                        ? <PositionEditor key={profileInfo.id} memberId={profileInfo.id} position={profileInfo.position} />
+                        : <p>{profileInfo?.position ? `분야: ${profileInfo.position}` : ''}</p>}
                     <div>{profileInfo?.statusMessage && <p>{profileInfo.statusMessage}</p>}</div>
                 </div>
             </ProfileInfoContainer>
